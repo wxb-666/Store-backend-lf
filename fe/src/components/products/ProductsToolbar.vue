@@ -2,12 +2,33 @@
 <template>
   <form class="products-toolbar" @submit.prevent="submitSearch">
     <!-- Product tag -->
-    <select v-model="tag" class="filter-control tag-select" aria-label="Product tag">
-      <option value="">Product tag</option>
-      <option value="New in">New in</option>
-      <option value="Christmas">Christmas</option>
-      <option value="Sale">Sale</option>
-    </select>
+    <div ref="tagFilter" class="select-filter">
+      <button
+        class="filter-control select-field"
+        type="button"
+        aria-haspopup="listbox"
+        :aria-expanded="tagOpen"
+        @click="tagOpen = !tagOpen"
+      >
+        <span :class="{ 'is-placeholder': !tag }">{{ tag || 'Product tag' }}</span>
+        <AppIcon class="select-chevron" name="chevron-down" :size="18" />
+      </button>
+
+      <div v-if="tagOpen" class="select-menu" role="listbox" aria-label="Product tag">
+        <button
+          v-for="option in tagOptions"
+          :key="option.value || 'all'"
+          class="select-option"
+          :class="{ 'is-selected': tag === option.value }"
+          type="button"
+          role="option"
+          :aria-selected="tag === option.value"
+          @click="selectTag(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
+    </div>
 
     <!-- Minimum price -->
     <label class="filter-control price-control">
@@ -59,7 +80,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import AppIcon from '../ui/AppIcon.vue'
 
 const tag = defineModel<string>('tag', { required: true })
@@ -69,9 +90,44 @@ const domain = defineModel<string>('domain', { required: true })
 const query = defineModel<string>('query', { required: true })
 
 const draftQuery = ref(query.value)
+const tagOpen = ref(false)
+const tagFilter = ref<HTMLElement | null>(null)
+const tagOptions = [
+  { label: 'New in', value: 'New in' },
+  { label: 'Christmas', value: 'Christmas' },
+  { label: 'Sale', value: 'Sale' },
+  { label: 'All', value: '' },
+]
 
 watch(query, (value) => {
   draftQuery.value = value
+})
+
+function closeTagMenu(event: PointerEvent) {
+  if (event.target instanceof Node && !tagFilter.value?.contains(event.target)) {
+    tagOpen.value = false
+  }
+}
+
+function handleTagMenuKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    tagOpen.value = false
+  }
+}
+
+function selectTag(value: string) {
+  tag.value = value
+  tagOpen.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', closeTagMenu)
+  document.addEventListener('keydown', handleTagMenuKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', closeTagMenu)
+  document.removeEventListener('keydown', handleTagMenuKeydown)
 })
 
 function submitSearch() {
@@ -114,8 +170,71 @@ function submitSearch() {
   outline: none;
 }
 
-.tag-select {
+.select-filter {
+  position: relative;
+  min-width: 0;
+}
+
+.select-field {
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 5px;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+}
+
+.select-field > span {
+  overflow: hidden;
+  color: #000;
+  font-size: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-field > span.is-placeholder {
+  color: #555;
+}
+
+.select-chevron {
+  flex: 0 0 auto;
+  color: #777;
+}
+
+.select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.select-option {
+  min-height: 36px;
+  padding: 0 10px;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.select-option:hover,
+.select-option.is-selected {
+  background: #f2f2f2;
+}
+
+.select-option.is-selected {
+  font-weight: 600;
 }
 
 .price-control {
@@ -124,7 +243,7 @@ function submitSearch() {
 
 .currency-symbol {
   flex: 0 0 auto;
-  color: #888;
+  color: #555;
 }
 
 .filter-control input {
@@ -139,8 +258,9 @@ function submitSearch() {
   outline: 0;
 }
 
+.filter-control::placeholder,
 .filter-control input::placeholder {
-  color: #999;
+  color: #555;
   opacity: 1;
 }
 
@@ -159,7 +279,7 @@ function submitSearch() {
 
 .search-control > svg {
   flex: 0 0 auto;
-  color: #888;
+  color: #555;
 }
 
 .search-control input {

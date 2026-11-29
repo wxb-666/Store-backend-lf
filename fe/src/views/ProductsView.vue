@@ -128,6 +128,18 @@ const query = ref('')
   border-color: #252525;
 }
 
+.header-actions .secondary-button {
+  color: #000;
+  background: #fff;
+  border-color: #e1e1e1;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 4%);
+}
+
+.header-actions .secondary-button:hover {
+  background: #f5f5f5;
+  border-color: #d2d2d2;
+}
+
 .products-content {
   flex: 1;
   min-height: 0;

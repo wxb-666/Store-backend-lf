@@ -79,7 +79,7 @@
     </table>
 
     <footer class="pagination">
-      <span>{{ filteredProducts.length }} products</span>
+      <span class="total-count">{{ filteredProducts.length }} products</span>
 
       <div class="page-controls">
         <button
@@ -102,12 +102,52 @@
           ›
         </button>
       </div>
+
+      <div ref="pageSizeFilter" class="page-size">
+        <span>Rows per page</span>
+        <div class="page-size-select">
+          <button
+            class="page-size-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            :aria-expanded="pageSizeOpen"
+            @click="pageSizeOpen = !pageSizeOpen"
+          >
+            {{ pageSize }}
+            <span
+              class="page-size-chevron"
+              :class="{ 'is-open': pageSizeOpen }"
+              aria-hidden="true"
+            ></span>
+          </button>
+
+          <div
+            v-if="pageSizeOpen"
+            class="page-size-menu"
+            role="listbox"
+            aria-label="Rows per page"
+          >
+            <button
+              v-for="size in pageSizeOptions"
+              :key="size"
+              class="page-size-option"
+              :class="{ 'is-selected': pageSize === size }"
+              type="button"
+              role="option"
+              :aria-selected="pageSize === size"
+              @click="selectPageSize(size)"
+            >
+              {{ size }}
+            </button>
+          </div>
+        </div>
+      </div>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 type ProductStatus = 'on-sale' | 'removed'
 
@@ -244,7 +284,10 @@ const products = ref<Product[]>([
 
 const selectedIds = ref<number[]>([])
 const page = ref(1)
-const pageSize = 8
+const pageSize = ref(20)
+const pageSizeOptions = [20, 50, 100]
+const pageSizeOpen = ref(false)
+const pageSizeFilter = ref<HTMLElement | null>(null)
 
 const filteredProducts = computed(() => {
   const keyword = props.query.trim().toLowerCase()
@@ -290,12 +333,12 @@ const filteredProducts = computed(() => {
 })
 
 const totalPages = computed(() => {
-  return Math.max(1, Math.ceil(filteredProducts.value.length / pageSize))
+  return Math.max(1, Math.ceil(filteredProducts.value.length / pageSize.value))
 })
 
 const paginatedProducts = computed(() => {
-  const start = (page.value - 1) * pageSize
-  return filteredProducts.value.slice(start, start + pageSize)
+  const start = (page.value - 1) * pageSize.value
+  return filteredProducts.value.slice(start, start + pageSize.value)
 })
 
 const allSelected = computed({
@@ -328,6 +371,26 @@ watch(
 
 watch(totalPages, (value) => {
   if (page.value > value) page.value = value
+})
+
+function closePageSizeMenu(event: PointerEvent) {
+  if (!(event.target instanceof Node && pageSizeFilter.value?.contains(event.target))) {
+    pageSizeOpen.value = false
+  }
+}
+
+function selectPageSize(size: number) {
+  pageSize.value = size
+  page.value = 1
+  pageSizeOpen.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', closePageSizeMenu)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', closePageSizeMenu)
 })
 
 function formatPrice(price: number) {
@@ -380,7 +443,7 @@ function formatPrice(price: number) {
 }
 
 .checkbox-column {
-  width: 48px;
+  width: 46px;
 }
 
 .image-column {
@@ -388,11 +451,20 @@ function formatPrice(price: number) {
 }
 
 .products-table input[type='checkbox'] {
-  width: 17px;
-  height: 17px;
+  appearance: none;
+  width: 18px;
+  height: 18px;
   vertical-align: middle;
-  accent-color: #f58a32;
+  background: #fff;
+  border: 1px solid #c4c4c4;
+  border-radius: 5px;
   cursor: pointer;
+}
+
+.products-table input[type='checkbox']:checked {
+  background: #111;
+  border-color: #111;
+  box-shadow: inset 0 0 0 4px #fff;
 }
 
 .product-image {
@@ -492,11 +564,11 @@ function formatPrice(price: number) {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: 56px;
-  padding: 8px 14px;
+  min-height: 58px;
+  padding: 0 16px;
   color: #666;
   font-size: 13px;
-  border-top: 1px solid #ededed;
+  border-top: 1px solid #ececec;
 }
 
 .pagination > span {
@@ -508,26 +580,105 @@ function formatPrice(price: number) {
   grid-column: 2;
   display: flex;
   align-items: center;
-  gap: 14px;
-}
-
-.page-controls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .page-controls button {
-  width: 28px;
-  height: 28px;
+  display: inline-flex;
+  min-width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   color: #444;
+  font-size: 20px;
+  line-height: 1;
   background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
 }
 
 .page-controls button:disabled {
-  color: #bbb;
+  color: #aaa;
   cursor: not-allowed;
+}
+
+.page-size {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.page-size-select {
+  position: relative;
+}
+
+.page-size-trigger {
+  display: inline-flex;
+  min-width: 74px;
+  height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  color: #222;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.page-size-chevron {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid #555;
+  border-bottom: 1.5px solid #555;
+  transform: rotate(45deg);
+  transition: transform 120ms ease;
+}
+
+.page-size-chevron.is-open {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.page-size-menu {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  bottom: calc(100% + 6px);
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.page-size-option {
+  min-height: 32px;
+  padding: 0 9px;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.page-size-option:hover,
+.page-size-option.is-selected {
+  background: #f2f2f2;
+}
+
+.page-size-option.is-selected {
+  font-weight: 600;
 }
 </style>
