@@ -30,6 +30,7 @@
         </nav>
 
         <ProductsToolbar
+          :tag-options="tagOptions"
           v-model:tag="tag"
           v-model:min-price="minPrice"
           v-model:max-price="maxPrice"
@@ -44,6 +45,7 @@
           :max-price="maxPrice"
           :domain="domain"
           :query="query"
+          @tags-updated="updateTagOptions"
         />
       </div>
     </div>
@@ -52,6 +54,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import type { ProductTag } from '../api/products'
 import AppIcon from '../components/ui/AppIcon.vue'
 import ProductsToolbar from '../components/products/ProductsToolbar.vue'
 import ProductsTable from '../components/products/ProductsTable.vue'
@@ -71,6 +74,18 @@ const minPrice = ref('')
 const maxPrice = ref('')
 const domain = ref('')
 const query = ref('')
+const tagOptions = ref([{ label: 'All', value: '' }])
+
+function updateTagOptions(tags: ProductTag[]) {
+  const options = new Map(tagOptions.value.filter((option) => option.value).map((option) => [option.value, option.label]))
+  tags.forEach((tag) => options.set(String(tag.tag_id), tag.tag_name))
+  tagOptions.value = [
+    { label: 'All', value: '' },
+    ...[...options.entries()]
+      .map(([value, label]) => ({ label, value }))
+      .sort((left, right) => left.label.localeCompare(right.label)),
+  ]
+}
 </script>
 
 <style scoped>

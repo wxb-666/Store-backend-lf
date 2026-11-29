@@ -1,7 +1,7 @@
 
 <template>
   <div class="products-table-wrap">
-    <table class="products-table">
+    <table class="products-table" :aria-busy="loading">
       <thead>
         <tr>
           <th class="checkbox-column">
@@ -17,45 +17,49 @@
       </thead>
 
       <tbody>
-        <tr v-for="product in paginatedProducts" :key="product.id">
+        <tr v-for="product in products" :key="product.product_id">
           <td>
             <input
               v-model="selectedIds"
               type="checkbox"
-              :value="product.id"
-              :aria-label="`Select ${product.name}`"
+              :value="product.product_id"
+              :aria-label="`Select ${product.product_name}`"
             />
           </td>
 
           <td>
-            <div class="product-image" :class="product.imageClass">
-              <span>{{ product.imageText }}</span>
-            </div>
+            <img
+              class="product-image"
+              :src="product.product_image || fallbackImage"
+              :alt="product.product_name"
+              loading="lazy"
+              @error="useFallbackImage"
+            />
           </td>
 
           <td class="product-name-cell">
-            <strong>{{ product.name }}</strong>
-            <small v-if="product.status === 'removed'" class="removed-status">
+            <strong>{{ product.product_name }}</strong>
+            <small v-if="product.is_listed === 0" class="removed-status">
               ○ Removed
             </small>
           </td>
 
           <td class="price-cell">
-            {{ formatPrice(product.price) }}
+            {{ formatPrice(product.product_price, product.currency_code) }}
           </td>
 
           <td class="stock-cell">
-            {{ product.stock }}
+            {{ product.product_stock === 0 ? 'No use inventory' : product.product_stock }}
           </td>
 
           <td>
             <div class="tag-list">
               <span
                 v-for="item in product.tags"
-                :key="item"
+                :key="item.tag_id"
                 class="product-tag"
               >
-                {{ item }}
+                {{ item.tag_name }}
               </span>
               <span v-if="product.tags.length === 0">—</span>
             </div>
@@ -70,7 +74,16 @@
           </td>
         </tr>
 
-        <tr v-if="paginatedProducts.length === 0">
+        <tr v-if="loading">
+          <td colspan="7" class="empty-cell">Loading products…</td>
+        </tr>
+        <tr v-else-if="errorMessage">
+          <td colspan="7" class="empty-cell error-cell">
+            {{ errorMessage }}
+            <button type="button" class="retry-button" @click="loadProducts">Retry</button>
+          </td>
+        </tr>
+        <tr v-else-if="products.length === 0">
           <td colspan="7" class="empty-cell">
             No products found.
           </td>
@@ -78,13 +91,13 @@
       </tbody>
     </table>
 
-    <footer class="pagination">
-      <span class="total-count">{{ filteredProducts.length }} products</span>
+    <footer v-if="!errorMessage" class="pagination">
+      <span class="total-count">{{ total }} {{ total === 1 ? 'product' : 'products' }}</span>
 
       <div class="page-controls">
         <button
           type="button"
-          :disabled="page <= 1"
+          :disabled="page <= 1 || loading"
           aria-label="Previous page"
           @click="page--"
         >
@@ -95,7 +108,7 @@
 
         <button
           type="button"
-          :disabled="page >= totalPages"
+          :disabled="page >= totalPages || loading"
           aria-label="Next page"
           @click="page++"
         >
@@ -148,22 +161,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-
-type ProductStatus = 'on-sale' | 'removed'
-
-interface Product {
-  id: number
-  name: string
-  spu: string
-  slug: string
-  domain: string
-  price: number
-  stock: string
-  tags: string[]
-  status: ProductStatus
-  imageText: string
-  imageClass: string
-}
+import { fetchProducts, type ProductListItem, type ProductTag } from '../../api/products'
 
 const props = defineProps<{
   activeTab: 'all' | 'on-sale' | 'removed'
@@ -174,180 +172,29 @@ const props = defineProps<{
   query: string
 }>()
 
-// 模拟商品数据：后续接入 API 时替换这部分数据
-const products = ref<Product[]>([
-  {
-    id: 1,
-    name: 'Fried Hair Cat Print Tote Bag',
-    spu: 'SPU-10001',
-    slug: 'fried-hair-cat-print-tote-bag',
-    domain: 'store-a.com',
-    price: 9.99,
-    stock: 'No use inventory',
-    tags: ['New in'],
-    status: 'removed',
-    imageText: '✦',
-    imageClass: 'image-cream',
-  },
-  {
-    id: 2,
-    name: "Women's Casual Printed Hooded Sweatshirt",
-    spu: 'SPU-10002',
-    slug: 'womens-casual-printed-hooded-sweatshirt',
-    domain: 'store-a.com',
-    price: 29.99,
-    stock: 'No use inventory',
-    tags: ['New in', 'Christmas'],
-    status: 'on-sale',
-    imageText: '✿',
-    imageClass: 'image-pink',
-  },
-  {
-    id: 3,
-    name: "Women's Christmas Print T-Shirt",
-    spu: 'SPU-10003',
-    slug: 'womens-christmas-print-t-shirt',
-    domain: 'store-b.com',
-    price: 25.99,
-    stock: 'No use inventory',
-    tags: ['New in', 'Christmas'],
-    status: 'on-sale',
-    imageText: '✧',
-    imageClass: 'image-green',
-  },
-  {
-    id: 4,
-    name: "Women's Christmas Print T-Shirt",
-    spu: 'SPU-10004',
-    slug: 'womens-christmas-print-t-shirt-red',
-    domain: 'store-a.com',
-    price: 25.99,
-    stock: 'No use inventory',
-    tags: ['New in', 'Christmas'],
-    status: 'on-sale',
-    imageText: '✿',
-    imageClass: 'image-red',
-  },
-  {
-    id: 5,
-    name: "Women's Christmas Print Casual Sweatshirt",
-    spu: 'SPU-10005',
-    slug: 'womens-christmas-print-casual-sweatshirt',
-    domain: 'store-b.com',
-    price: 29.99,
-    stock: 'No use inventory',
-    tags: ['Christmas'],
-    status: 'on-sale',
-    imageText: '✦',
-    imageClass: 'image-beige',
-  },
-  {
-    id: 6,
-    name: "Women's Winter Christmas Print Cardigan",
-    spu: 'SPU-10006',
-    slug: 'womens-winter-christmas-print-cardigan',
-    domain: 'store-a.com',
-    price: 42.99,
-    stock: 'No use inventory',
-    tags: ['New in', 'Christmas'],
-    status: 'on-sale',
-    imageText: '✧',
-    imageClass: 'image-blue',
-  },
-  {
-    id: 7,
-    name: "Women's Christmas Print T-Shirt",
-    spu: 'SPU-10007',
-    slug: 'womens-christmas-print-t-shirt-green',
-    domain: 'store-c.com',
-    price: 25.99,
-    stock: 'No use inventory',
-    tags: ['Sale'],
-    status: 'on-sale',
-    imageText: '✿',
-    imageClass: 'image-red',
-  },
-  {
-    id: 8,
-    name: 'Classic Printed Canvas Tote Bag',
-    spu: 'SPU-10008',
-    slug: 'classic-printed-canvas-tote-bag',
-    domain: 'store-b.com',
-    price: 15.99,
-    stock: 'No use inventory',
-    tags: ['Sale'],
-    status: 'on-sale',
-    imageText: '✦',
-    imageClass: 'image-cream',
-  },
-])
+const emit = defineEmits<{
+  tagsUpdated: [tags: ProductTag[]]
+}>()
 
+const products = ref<ProductListItem[]>([])
 const selectedIds = ref<number[]>([])
 const page = ref(1)
 const pageSize = ref(20)
+const total = ref(0)
+const loading = ref(false)
+const errorMessage = ref('')
 const pageSizeOptions = [20, 50, 100]
 const pageSizeOpen = ref(false)
 const pageSizeFilter = ref<HTMLElement | null>(null)
+const fallbackImage = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52"%3E%3Crect width="48" height="52" fill="%23f1f1f1"/%3E%3Cpath d="M8 38l10-11 7 7 6-6 9 10H8z" fill="%23c8c8c8"/%3E%3Ccircle cx="18" cy="17" r="4" fill="%23c8c8c8"/%3E%3C/svg%3E'
+let activeController: AbortController | undefined
 
-const filteredProducts = computed(() => {
-  const keyword = props.query.trim().toLowerCase()
-  const domainKeyword = props.domain.trim().toLowerCase()
-  const min = props.minPrice === '' ? null : Number(props.minPrice)
-  const max = props.maxPrice === '' ? null : Number(props.maxPrice)
-
-  return products.value.filter((product) => {
-    if (props.activeTab !== 'all' && product.status !== props.activeTab) {
-      return false
-    }
-
-    if (props.tag && !product.tags.includes(props.tag)) {
-      return false
-    }
-
-    if (min !== null && product.price < min) {
-      return false
-    }
-
-    if (max !== null && product.price > max) {
-      return false
-    }
-
-    if (domainKeyword && !product.domain.toLowerCase().includes(domainKeyword)) {
-      return false
-    }
-
-    if (keyword) {
-      const searchableText = [
-        product.name,
-        product.spu,
-        product.slug,
-      ].join(' ').toLowerCase()
-
-      if (!searchableText.includes(keyword)) {
-        return false
-      }
-    }
-
-    return true
-  })
-})
-
-const totalPages = computed(() => {
-  return Math.max(1, Math.ceil(filteredProducts.value.length / pageSize.value))
-})
-
-const paginatedProducts = computed(() => {
-  const start = (page.value - 1) * pageSize.value
-  return filteredProducts.value.slice(start, start + pageSize.value)
-})
+const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pageSize.value)))
 
 const allSelected = computed({
-  get: () =>
-    paginatedProducts.value.length > 0 &&
-    paginatedProducts.value.every((product) => selectedIds.value.includes(product.id)),
+  get: () => products.value.length > 0 && products.value.every((product) => selectedIds.value.includes(product.product_id)),
   set: (checked: boolean) => {
-    const currentPageIds = paginatedProducts.value.map((product) => product.id)
-
+    const currentPageIds = products.value.map((product) => product.product_id)
     selectedIds.value = checked
       ? [...new Set([...selectedIds.value, ...currentPageIds])]
       : selectedIds.value.filter((id) => !currentPageIds.includes(id))
@@ -355,23 +202,58 @@ const allSelected = computed({
 })
 
 watch(
-  () => [
-    props.activeTab,
-    props.tag,
-    props.minPrice,
-    props.maxPrice,
-    props.domain,
-    props.query,
-  ],
+  () => [props.activeTab, props.tag, props.minPrice, props.maxPrice, props.domain, props.query],
   () => {
     page.value = 1
     selectedIds.value = []
+    void loadProducts()
   },
 )
+
+watch([page, pageSize], () => {
+  void loadProducts()
+}, { immediate: true })
 
 watch(totalPages, (value) => {
   if (page.value > value) page.value = value
 })
+
+async function loadProducts() {
+  activeController?.abort()
+  const controller = new AbortController()
+  activeController = controller
+  loading.value = true
+  errorMessage.value = ''
+
+  try {
+    const result = await fetchProducts({
+      page: page.value,
+      pageSize: pageSize.value,
+      query: props.query.trim() || undefined,
+      domain: props.domain.trim() || undefined,
+      minPrice: props.minPrice || undefined,
+      maxPrice: props.maxPrice || undefined,
+      tagId: props.tag ? Number(props.tag) : undefined,
+      isListed: props.activeTab === 'all' ? undefined : props.activeTab === 'on-sale' ? 1 : 0,
+    }, controller.signal)
+
+    if (controller.signal.aborted) return
+    products.value = result.items
+    total.value = result.total
+    selectedIds.value = selectedIds.value.filter((id) => result.items.some((product) => product.product_id === id))
+
+    const tags = new Map<number, ProductTag>()
+    result.items.forEach((product) => product.tags.forEach((tag) => tags.set(tag.tag_id, tag)))
+    emit('tagsUpdated', [...tags.values()].sort((left, right) => left.tag_name.localeCompare(right.tag_name)))
+  } catch (error) {
+    if (controller.signal.aborted) return
+    errorMessage.value = error instanceof Error ? error.message : 'Unable to load products. Please try again.'
+    products.value = []
+    total.value = 0
+  } finally {
+    if (!controller.signal.aborted) loading.value = false
+  }
+}
 
 function closePageSizeMenu(event: PointerEvent) {
   if (!(event.target instanceof Node && pageSizeFilter.value?.contains(event.target))) {
@@ -390,11 +272,23 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  activeController?.abort()
   document.removeEventListener('pointerdown', closePageSizeMenu)
 })
 
-function formatPrice(price: number) {
-  return `$${price.toFixed(2)}`
+function formatPrice(price: string, currency: string) {
+  const value = Number(price)
+  if (!Number.isFinite(value)) return `${currency} ${price}`
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(value)
+  } catch {
+    return `${currency || 'USD'} ${price}`
+  }
+}
+
+function useFallbackImage(event: Event) {
+  const target = event.target as HTMLImageElement
+  target.src = fallbackImage
 }
 </script>
 
@@ -472,6 +366,7 @@ function formatPrice(price: number) {
   width: 48px;
   height: 52px;
   overflow: hidden;
+  object-fit: cover;
   color: #795f4c;
   font-size: 28px;
   border: 1px solid #e1e1e1;
@@ -558,6 +453,19 @@ function formatPrice(price: number) {
   height: 120px !important;
   color: #888 !important;
   text-align: center;
+}
+
+.error-cell {
+  color: #b42318 !important;
+}
+
+.retry-button {
+  margin-left: 8px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .pagination {

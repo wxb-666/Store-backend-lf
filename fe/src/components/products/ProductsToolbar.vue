@@ -10,7 +10,7 @@
         :aria-expanded="tagOpen"
         @click="tagOpen = !tagOpen"
       >
-        <span :class="{ 'is-placeholder': !tag }">{{ tag || 'Product tag' }}</span>
+        <span :class="{ 'is-placeholder': !tag }">{{ selectedTagLabel || 'Product tag' }}</span>
         <AppIcon class="select-chevron" name="chevron-down" :size="18" />
       </button>
 
@@ -57,13 +57,14 @@
     </label>
 
     <!-- Product label: actually used for domain filtering -->
-    <input
-      v-model="domain"
-      class="filter-control domain-control"
-      type="text"
-      placeholder="Product label"
-      aria-label="Product label"
-    />
+    <div class="filter-control domain-control">
+      <input
+        v-model="domain"
+        type="search"
+        placeholder="Product label"
+        aria-label="Product label"
+      />
+    </div>
 
     <!-- Keyword search -->
     <div class="filter-control search-control">
@@ -80,8 +81,17 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import AppIcon from '../ui/AppIcon.vue'
+
+interface TagOption {
+  label: string
+  value: string
+}
+
+const props = defineProps<{
+  tagOptions: TagOption[]
+}>()
 
 const tag = defineModel<string>('tag', { required: true })
 const minPrice = defineModel<string>('minPrice', { required: true })
@@ -92,12 +102,7 @@ const query = defineModel<string>('query', { required: true })
 const draftQuery = ref(query.value)
 const tagOpen = ref(false)
 const tagFilter = ref<HTMLElement | null>(null)
-const tagOptions = [
-  { label: 'New in', value: 'New in' },
-  { label: 'Christmas', value: 'Christmas' },
-  { label: 'Sale', value: 'Sale' },
-  { label: 'All', value: '' },
-]
+const selectedTagLabel = computed(() => props.tagOptions.find((option) => option.value === tag.value)?.label ?? '')
 
 watch(query, (value) => {
   draftQuery.value = value
