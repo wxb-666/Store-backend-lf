@@ -72,7 +72,7 @@
       <input
         v-model="draftQuery"
         type="search"
-        placeholder="Please enter product name, spu, slug, etc"
+        placeholder="Please enter product name, sku, slug, etc"
         aria-label="Product keyword search"
       />
       <button type="submit">Search</button>

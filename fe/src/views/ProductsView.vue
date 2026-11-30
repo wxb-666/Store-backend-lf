@@ -7,7 +7,6 @@
       <div class="header-actions">
         <button class="secondary-button" type="button">Import</button>
         <button class="secondary-button" type="button">Export</button>
-        <button class="primary-button" type="button">Import Shopify products</button>
         <button class="primary-button" type="button">
           <AppIcon name="plus" :size="16" />
           Add product

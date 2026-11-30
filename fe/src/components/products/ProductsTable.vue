@@ -95,24 +95,50 @@
       <span class="total-count">{{ total }} {{ total === 1 ? 'product' : 'products' }}</span>
 
       <div class="page-controls">
+        <!-- 上一页 -->
         <button
           type="button"
           :disabled="page <= 1 || loading"
           aria-label="Previous page"
           @click="page--"
         >
-          ‹
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 3 5 8l5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
 
         <span>Page {{ page }} of {{ totalPages }}</span>
 
+        <!-- 下一页 -->
         <button
           type="button"
           :disabled="page >= totalPages || loading"
           aria-label="Next page"
           @click="page++"
         >
-          ›
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 3 11 8l-5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
       </div>
 
@@ -504,6 +530,13 @@ function useFallbackImage(event: Event) {
   background: #fff;
   border: 1px solid #dedede;
   border-radius: 6px;
+}
+
+.page-controls button svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
 }
 
 .page-controls button:disabled {
