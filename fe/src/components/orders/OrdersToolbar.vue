@@ -50,7 +50,16 @@ const paymentMethodOptions = [
   { label: 'Shop Pay', value: 'Shop Pay' },
 ]
 
-watch(query, (value) => { draftQuery.value = value })
+watch(query, (value) => {
+  draftQuery.value = value
+})
+
+// 当用户清空搜索框时，自动清除实际搜索条件
+watch(draftQuery, (value) => {
+  if (!value.trim() && query.value) {
+    query.value = ''
+  }
+})
 
 function closeSelectMenus(event: PointerEvent) {
   if (event.target instanceof Node && !methodFilter.value?.contains(event.target)) paymentMethodOpen.value = false

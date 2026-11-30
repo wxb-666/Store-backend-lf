@@ -108,6 +108,13 @@ watch(query, (value) => {
   draftQuery.value = value
 })
 
+// 当用户清空搜索框时，自动清除实际搜索条件
+watch(draftQuery, (value) => {
+  if (!value.trim() && query.value) {
+    query.value = ''
+  }
+})
+
 function closeTagMenu(event: PointerEvent) {
   if (event.target instanceof Node && !tagFilter.value?.contains(event.target)) {
     tagOpen.value = false
