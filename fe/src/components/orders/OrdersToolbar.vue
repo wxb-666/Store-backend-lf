@@ -44,10 +44,10 @@ const draftQuery = ref(query.value)
 const paymentMethodOpen = ref(false)
 const methodFilter = ref<HTMLElement | null>(null)
 const paymentMethodOptions = [
+  { label: 'All', value: '' },
   { label: 'Credit card', value: 'Credit card' },
   { label: 'PayPal', value: 'PayPal' },
   { label: 'Shop Pay', value: 'Shop Pay' },
-  { label: 'All', value: '' },
 ]
 
 watch(query, (value) => { draftQuery.value = value })
