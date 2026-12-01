@@ -21,9 +21,33 @@
       </div>
     </div>
 
-    <label class="filter-field status-field">
-      <input v-model="domain" type="search" placeholder="Payment status" aria-label="Payment status" />
-    </label>
+    <div ref="statusFilter" class="select-filter">
+      <button
+        class="filter-field select-field"
+        type="button"
+        aria-haspopup="listbox"
+        :aria-expanded="paymentStatusOpen"
+        @click="paymentStatusOpen = !paymentStatusOpen"
+      >
+        <span :class="{ 'is-placeholder': !paymentStatus }">{{ paymentStatus || 'Payment status' }}</span>
+        <AppIcon class="select-chevron" name="chevron-down" :size="18" />
+      </button>
+
+      <div v-if="paymentStatusOpen" class="select-menu" role="listbox" aria-label="Payment status">
+        <button
+          v-for="option in paymentStatusOptions"
+          :key="option.value || 'all'"
+          class="select-option"
+          :class="{ 'is-selected': paymentStatus === option.value }"
+          type="button"
+          role="option"
+          :aria-selected="paymentStatus === option.value"
+          @click="selectPaymentStatus(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
+    </div>
 
     <div class="search-field filter-field">
       <AppIcon name="search" :size="19" />
@@ -39,15 +63,23 @@ import AppIcon from '../ui/AppIcon.vue'
 
 const query = defineModel<string>('query', { required: true })
 const paymentMethod = defineModel<string>('paymentMethod', { required: true })
-const domain = defineModel<string>('domain', { required: true })
+const paymentStatus = defineModel<string>('paymentStatus', { required: true })
 const draftQuery = ref(query.value)
 const paymentMethodOpen = ref(false)
+const paymentStatusOpen = ref(false)
 const methodFilter = ref<HTMLElement | null>(null)
+const statusFilter = ref<HTMLElement | null>(null)
 const paymentMethodOptions = [
   { label: 'All', value: '' },
   { label: 'Credit card', value: 'Credit card' },
   { label: 'PayPal', value: 'PayPal' },
   { label: 'Shop Pay', value: 'Shop Pay' },
+]
+const paymentStatusOptions = [
+  { label: 'All', value: '' },
+  { label: 'Paid', value: 'Paid' },
+  { label: 'Pending', value: 'Pending' },
+  { label: 'Refunded', value: 'Refunded' },
 ]
 
 watch(query, (value) => {
@@ -62,18 +94,27 @@ watch(draftQuery, (value) => {
 })
 
 function closeSelectMenus(event: PointerEvent) {
-  if (event.target instanceof Node && !methodFilter.value?.contains(event.target)) paymentMethodOpen.value = false
+  if (event.target instanceof Node) {
+    if (!methodFilter.value?.contains(event.target)) paymentMethodOpen.value = false
+    if (!statusFilter.value?.contains(event.target)) paymentStatusOpen.value = false
+  }
 }
 
 function handleMenuKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
     paymentMethodOpen.value = false
+    paymentStatusOpen.value = false
   }
 }
 
 function selectPaymentMethod(method: string) {
   paymentMethod.value = method
   paymentMethodOpen.value = false
+}
+
+function selectPaymentStatus(status: string) {
+  paymentStatus.value = status
+  paymentStatusOpen.value = false
 }
 
 onMounted(() => {

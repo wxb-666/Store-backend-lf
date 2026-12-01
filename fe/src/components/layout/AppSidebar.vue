@@ -104,6 +104,7 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon, { type IconName } from '../ui/AppIcon.vue'
 import SidebarGroup from './SidebarGroup.vue'
+import { useStoreSettings } from '../../stores/storeSettings'
 
 const route = useRoute()
 const router = useRouter()
@@ -135,7 +136,7 @@ const activeProductItem = computed(() => {
   return ''
 })
 
-const storeName = ref('')
+const { storeName } = useStoreSettings()
 const showStoreNameInput = ref(false)
 
 type NavigationItem = {

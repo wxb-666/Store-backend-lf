@@ -20,13 +20,14 @@
             <OrdersToolbar
                 v-model:query="query"
                 v-model:payment-method="paymentMethod"
-                v-model:domain="domain"
+                v-model:payment-status="paymentStatus"
             />
 
             <OrdersTable
                 :query="query"
                 :payment-method="paymentMethod"
-                :domain="domain"
+                :payment-status="paymentStatus"
+                :domain="storeDomain"
             />
         </div>
     </section>
@@ -38,6 +39,7 @@ import { ref } from 'vue'
 import AppIcon from '../components/ui/AppIcon.vue'
 import OrdersTable from '../components/orders/OrdersTable.vue'
 import OrdersToolbar from '../components/orders/OrdersToolbar.vue'
+import { useStoreSettings } from '../stores/storeSettings'
 
 // 定义组件名称
 defineOptions({ name: 'OrdersView' })
@@ -45,7 +47,8 @@ defineOptions({ name: 'OrdersView' })
 // 定义响应式数据
 const query = ref('')
 const paymentMethod = ref('')
-const domain = ref('')
+const paymentStatus = ref('')
+const { storeDomain } = useStoreSettings()
 </script>
 
 <style scoped>

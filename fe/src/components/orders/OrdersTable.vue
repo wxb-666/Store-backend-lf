@@ -110,7 +110,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { fetchOrders, type OrderListItem } from '../../api/orders'
 
-const props = defineProps<{ query: string; paymentMethod: string; domain: string }>()
+const props = defineProps<{ query: string; paymentMethod: string; paymentStatus: string; domain: string }>()
 const router = useRouter()
 const orders = ref<OrderListItem[]>([])
 const selectedOrderIds = ref<number[]>([])
@@ -129,7 +129,20 @@ const totalPages = computed(() => Math.ceil(total.value / pageSize.value))
 const fallbackImage = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Crect width="48" height="48" fill="%23f1f1f1"/%3E%3Cpath d="M10 34l9-10 6 6 5-5 8 9H10z" fill="%23c8c8c8"/%3E%3Ccircle cx="17" cy="16" r="3" fill="%23c8c8c8"/%3E%3C/svg%3E'
 let activeController: AbortController | undefined
 
-watch(() => [props.query, props.paymentMethod, props.domain, page.value, pageSize.value, sortDirection.value], () => { activeProductOrderId.value = null; void loadOrders() }, { immediate: true })
+watch(
+  () => [props.query, props.paymentMethod, props.paymentStatus, props.domain],
+  () => {
+    page.value = 1
+  },
+)
+watch(
+  () => [props.query, props.paymentMethod, props.paymentStatus, props.domain, page.value, pageSize.value, sortDirection.value],
+  () => {
+    activeProductOrderId.value = null
+    void loadOrders()
+  },
+  { immediate: true },
+)
 onMounted(() => {
   document.addEventListener('pointerdown', closeProductDetailsOnOutside)
   window.addEventListener('scroll', closeProductDetails, true)
@@ -154,6 +167,7 @@ async function loadOrders() {
       pageSize: pageSize.value,
       query: props.query.trim() || undefined,
       paymentMethod: props.paymentMethod || undefined,
+      paymentStatus: props.paymentStatus || undefined,
       domain: props.domain.trim() || undefined,
       sortOrder: sortDirection.value,
     }, controller.signal)

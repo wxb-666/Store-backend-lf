@@ -33,7 +33,6 @@
           v-model:tag="tag"
           v-model:min-price="minPrice"
           v-model:max-price="maxPrice"
-          v-model:domain="domain"
           v-model:query="query"
         />
 
@@ -42,7 +41,7 @@
           :tag="tag"
           :min-price="minPrice"
           :max-price="maxPrice"
-          :domain="domain"
+          :domain="storeDomain"
           :query="query"
           @tags-updated="updateTagOptions"
         />
@@ -57,6 +56,7 @@ import type { ProductTag } from '../api/products'
 import AppIcon from '../components/ui/AppIcon.vue'
 import ProductsToolbar from '../components/products/ProductsToolbar.vue'
 import ProductsTable from '../components/products/ProductsTable.vue'
+import { useStoreSettings } from '../stores/storeSettings'
 
 type ProductTab = 'all' | 'on-sale' | 'removed'
 
@@ -71,9 +71,9 @@ const activeTab = ref<ProductTab>('all')
 const tag = ref('')
 const minPrice = ref('')
 const maxPrice = ref('')
-const domain = ref('')
 const query = ref('')
 const tagOptions = ref([{ label: 'All', value: '' }])
+const { storeDomain } = useStoreSettings()
 
 function updateTagOptions(tags: ProductTag[]) {
   const options = new Map(tagOptions.value.filter((option) => option.value).map((option) => [option.value, option.label]))

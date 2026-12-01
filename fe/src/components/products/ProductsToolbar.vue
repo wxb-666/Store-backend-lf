@@ -58,15 +58,7 @@
       />
     </label>
 
-    <!-- Product label: actually used for domain filtering -->
-    <div class="filter-control domain-control">
-      <input
-        v-model="domain"
-        type="search"
-        placeholder="Product label"
-        aria-label="Product label"
-      />
-    </div>
+    <div class="filter-control country-field">Product label</div>
 
     <!-- Keyword search -->
     <div class="filter-control search-control">
@@ -98,7 +90,6 @@ const props = defineProps<{
 const tag = defineModel<string>('tag', { required: true })
 const minPrice = defineModel<string>('minPrice', { required: true })
 const maxPrice = defineModel<string>('maxPrice', { required: true })
-const domain = defineModel<string>('domain', { required: true })
 const query = defineModel<string>('query', { required: true })
 
 const draftQuery = ref(query.value)
@@ -287,7 +278,8 @@ function submitSearch() {
   appearance: auto;
 }
 
-.domain-control {
+.country-field {
+  color: #555;
   outline: none;
 }
 

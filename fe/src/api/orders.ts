@@ -32,6 +32,7 @@ export interface OrderListParams {
   pageSize: number
   query?: string
   paymentMethod?: string
+  paymentStatus?: string
   domain?: string
   sortOrder?: 'asc' | 'desc'
 }
@@ -109,6 +110,7 @@ export async function fetchOrders(params: OrderListParams, signal?: AbortSignal)
   })
   if (params.query) search.set('q', params.query)
   if (params.paymentMethod) search.set('payment_method', params.paymentMethod)
+  if (params.paymentStatus) search.set('payment_status', params.paymentStatus)
   if (params.domain) search.set('domain', params.domain)
 
   const response = await fetch(`/api/v1/orders?${search.toString()}`, { signal })
