@@ -413,7 +413,8 @@ function useFallbackImage(event: Event) {
 
 .product-name-cell strong {
   display: block;
-  max-width: 380px;
+  width: 100%;
+  max-width: 1000px;
   overflow: hidden;
   color: #303030;
   font-weight: 500;
@@ -433,7 +434,7 @@ function useFallbackImage(event: Event) {
 
 .stock-cell {
   min-width: 150px;
-  color: #777 !important;
+  color: #000 !important;
 }
 
 .tag-list {
