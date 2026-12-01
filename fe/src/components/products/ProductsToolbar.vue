@@ -1,7 +1,7 @@
 
 <template>
   <form class="products-toolbar" @submit.prevent="submitSearch">
-    <!-- Product tag -->
+    <!-- Product categories -->
     <div ref="tagFilter" class="select-filter">
       <button
         class="filter-control select-field"
@@ -10,11 +10,13 @@
         :aria-expanded="tagOpen"
         @click="tagOpen = !tagOpen"
       >
-        <span :class="{ 'is-placeholder': !tag }">{{ selectedTagLabel || 'Product tag' }}</span>
+        <span :class="{ 'is-placeholder': !tag }">
+          {{ selectedTagLabel || 'Product categories' }}
+        </span>
         <AppIcon class="select-chevron" name="chevron-down" :size="18" />
       </button>
 
-      <div v-if="tagOpen" class="select-menu" role="listbox" aria-label="Product tag">
+      <div v-if="tagOpen" class="select-menu" role="listbox" aria-label="Product categories">
         <button
           v-for="option in tagOptions"
           :key="option.value || 'all'"
@@ -102,7 +104,13 @@ const query = defineModel<string>('query', { required: true })
 const draftQuery = ref(query.value)
 const tagOpen = ref(false)
 const tagFilter = ref<HTMLElement | null>(null)
-const selectedTagLabel = computed(() => props.tagOptions.find((option) => option.value === tag.value)?.label ?? '')
+const selectedTagLabel = computed(() => {
+  if (!tag.value) {
+    return ''
+  }
+
+  return props.tagOptions.find((option) => option.value === tag.value)?.label ?? ''
+})
 
 watch(query, (value) => {
   draftQuery.value = value
@@ -191,7 +199,6 @@ function submitSearch() {
   justify-content: space-between;
   gap: 10px;
   border-radius: 5px;
-  font: inherit;
   text-align: left;
   cursor: pointer;
 }
