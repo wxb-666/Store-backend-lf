@@ -29,3 +29,6 @@ pnpm-debug.log*
 # 日志文件
 *.log
 logs/
+
+# 数据文件
+data_docs/
