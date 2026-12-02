@@ -7,3 +7,5 @@ venv
 .gitignore
 Dockerfile
 .dockerignore
+
+data_docs/
