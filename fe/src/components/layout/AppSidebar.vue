@@ -167,6 +167,8 @@ const themeMottos: Record<ThemeName, [string, string]> = {
   classic: ['Dream Big.', 'Start Small.'],
   sage: ['Stay Focused.', 'Keep Growing.'],
   indigo: ['Less Noise.', 'More Progress.'],
+  horizon: ['Think Bigger.', 'Go Further.'],
+  momentum: ['Calm Energy.', 'Bold Actions.'],
 }
 const motto = computed(() => themeMottos[theme.value])
 
@@ -278,5 +280,12 @@ const handleProductSelect = (label: string) => {
 
 .product-entry {
   margin-top: 1px !important;
+}
+.theme-swatch--horizon {
+  background: linear-gradient(135deg, #251b35 50%, #7657e8 50%);
+}
+
+.theme-swatch--momentum {
+  background: linear-gradient(135deg, #173b3a 50%, #e96f5b 50%);
 }
 </style>

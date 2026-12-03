@@ -3,12 +3,14 @@ import { computed, ref, watch } from 'vue'
 const STORE_NAME_STORAGE_KEY = 'shopify-admin-store-name'
 const THEME_STORAGE_KEY = 'shopify-admin-theme'
 
-export type ThemeName = 'classic' | 'sage' | 'indigo'
+export type ThemeName = 'classic' | 'sage' | 'indigo' | 'horizon' | 'momentum'
 
 export const themeOptions: { label: string; value: ThemeName }[] = [
   { label: 'Classic', value: 'classic' },
   { label: 'Sage', value: 'sage' },
   { label: 'Indigo', value: 'indigo' },
+  { label: 'Horizon', value: 'horizon' },
+  { label: 'Momentum', value: 'momentum' },
 ]
 
 function readStoredStoreName() {
