@@ -2,8 +2,8 @@
 
 默认读取 be/data_docs 下的订单 Excel 文件，也可以通过 --source-file 指定其他文件：
 
-    python be/scripts/extract_orders.py
-    python be/scripts/extract_orders.py --source-file be/data_docs/orders.xlsx
+    docker compose exec backend python scripts/extract_orders.py
+    docker compose exec backend python scripts/extract_orders.py --source-file be/data_docs/orders.xlsx
 
 Excel 文件需要包含“网站”和“订单编号”两列。脚本会按每行的网站和订单编号配对查询。
 
@@ -36,7 +36,7 @@ LOGGER = logging.getLogger("extract_orders")
 SOURCE_EXCEL_FILE = (
     Path(__file__).resolve().parents[1]
     / "data_docs"
-    / "26-cv-01135_detail-v1.0.xlsx"
+    / "26-cv-01135_detail-v2.0.xlsx"
 )
 DEFAULT_BATCH_SIZE = 500
 
@@ -129,11 +129,11 @@ ORDER_COLUMNS = (
     "number_of_products",
 )
 
-# VALUES(column) 在 MySQL 8.0 中仍然可用，能够兼容已存在的 MySQL 8.0 部署。
+# 依赖 orders 表的 (domain, order_number) 唯一约束识别重复订单。
+# 冲突时用本次导入的字段值覆盖原记录；order_id 不在插入列中，因此保留原主键。
 UPSERT_ASSIGNMENTS = ",\n".join(
     f"    {column} = VALUES({column})"
     for column in ORDER_COLUMNS
-    if column != "order_number"
 )
 UPSERT_SQL = (
     f"INSERT INTO orders ({', '.join(ORDER_COLUMNS)})\n"
