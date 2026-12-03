@@ -235,6 +235,13 @@ html[data-theme='indigo'] .filter-control {
   border-color: var(--theme-border);
 }
 
+html[data-theme='sage'] .filter-field.country-field,
+html[data-theme='indigo'] .filter-field.country-field,
+html[data-theme='sage'] .filter-control.country-field,
+html[data-theme='indigo'] .filter-control.country-field {
+  color: var(--theme-muted);
+}
+
 html[data-theme='sage'] .filter-field > input,
 html[data-theme='indigo'] .filter-field > input,
 html[data-theme='sage'] .filter-control input,
