@@ -286,6 +286,6 @@ const handleProductSelect = (label: string) => {
 }
 
 .theme-swatch--momentum {
-  background: linear-gradient(135deg, #173b3a 50%, #e96f5b 50%);
+  background: linear-gradient(135deg, #493629 38%, #f2f5fc 38% 68%, #315efb 68%);
 }
 </style>
