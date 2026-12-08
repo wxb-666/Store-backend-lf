@@ -86,20 +86,21 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { fetchOrderDetail, type OrderDetail } from '../api/orders'
+import { useRouter } from 'vue-router'
+import { fetchOrderDetail, findOrderIdByNumber, type OrderDetail } from '../api/orders'
+import { useStoreSettings } from '../stores/storeSettings'
 
-const props = defineProps<{ orderId: string }>()
-const route = useRoute()
+const props = defineProps<{ orderNumber: string }>()
 const router = useRouter()
-const domain = computed(() => typeof route.query.domain === 'string' ? route.query.domain : '')
+const { storeDomain } = useStoreSettings()
+const domain = computed(() => storeDomain.value)
 const order = ref<OrderDetail | null>(null)
 const loading = ref(false)
 const errorMessage = ref('')
 const fallbackImage = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Crect width="48" height="48" fill="%23f1f1f1"/%3E%3Cpath d="M10 34l9-10 6 6 5-5 8 9H10z" fill="%23c8c8c8"/%3E%3Ccircle cx="17" cy="16" r="3" fill="%23c8c8c8"/%3E%3C/svg%3E'
 let activeController: AbortController | undefined
 
-watch(() => [props.orderId, domain.value], () => { void loadOrder() }, { immediate: true })
+watch(() => [props.orderNumber, domain.value], () => { void loadOrder() }, { immediate: true })
 onUnmounted(() => activeController?.abort())
 
 async function loadOrder() {
@@ -110,17 +111,20 @@ async function loadOrder() {
   errorMessage.value = ''
   if (!domain.value) {
     loading.value = false
-    errorMessage.value = 'The store domain is missing from this order link.'
+    errorMessage.value = 'The store domain is not configured in store settings.'
     return
   }
-  const orderId = Number(props.orderId)
-  if (!Number.isSafeInteger(orderId) || orderId < 1) {
+  const orderNumber = props.orderNumber.trim()
+  if (!orderNumber) {
     loading.value = false
-    errorMessage.value = 'The order ID is invalid.'
+    errorMessage.value = 'The order number is invalid.'
     return
   }
   loading.value = true
   try {
+    const orderId = await findOrderIdByNumber(orderNumber, domain.value, controller.signal)
+    if (controller.signal.aborted) return
+    if (orderId === null) throw new Error('Order not found for this store.')
     order.value = await fetchOrderDetail(orderId, domain.value, controller.signal)
   } catch (error) {
     if (controller.signal.aborted) return

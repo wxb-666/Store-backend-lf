@@ -101,6 +101,30 @@ export async function fetchOrderDetail(orderId: number, domain: string, signal?:
   return result.data
 }
 
+export async function findOrderIdByNumber(orderNumber: string, domain: string, signal?: AbortSignal) {
+  const pageSize = 100
+  let page = 1
+  let total = Number.POSITIVE_INFINITY
+
+  while ((page - 1) * pageSize < total) {
+    const result = await fetchOrders({
+      page,
+      pageSize,
+      query: orderNumber,
+      domain,
+    }, signal)
+    const order = result.items.find((item) => item.order_number === orderNumber)
+
+    if (order) return order.order_id
+    if (result.items.length === 0) break
+
+    total = result.total
+    page += 1
+  }
+
+  return null
+}
+
 export async function fetchOrders(params: OrderListParams, signal?: AbortSignal) {
   const search = new URLSearchParams({
     page: String(params.page),

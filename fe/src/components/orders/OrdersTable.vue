@@ -191,7 +191,7 @@ function openOrder(order: OrderListItem) {
     errorMessage.value = 'This order is missing its store domain and cannot be opened.'
     return
   }
-  void router.push({ name: 'orderDetail', params: { orderId: order.order_id }, query: { domain: order.domain } })
+  void router.push({ name: 'orderDetail', params: { orderNumber: order.order_number } })
 }
 function toggleProductDetails(order: OrderListItem, event: MouseEvent) {
   if (activeProductOrderId.value === order.order_id) {

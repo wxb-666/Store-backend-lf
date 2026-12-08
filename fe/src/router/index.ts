@@ -12,7 +12,7 @@ const router = createRouter({
     { path: '/', redirect: '/home' },
     { path: '/home', name: 'home', component: DashboardView, meta: { title: 'Home' } },
     { path: '/all_orders', name: 'allOrders', component: OrdersView, meta: { title: 'All orders' } },
-    { path: '/orders/:orderId', name: 'orderDetail', component: OrderDetailView, props: true, meta: { title: 'Order details' } },
+    { path: '/orders/:orderNumber', name: 'orderDetail', component: OrderDetailView, props: true, meta: { title: 'Order details' } },
     // Keep unimplemented order sections safe until their pages are ready.
     { path: '/products', name: 'productList', component: ProductsView, meta: { title: 'Product list' } },
     { path: '/abandoned_orders', redirect: { name: 'allOrders' } },
