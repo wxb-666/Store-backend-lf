@@ -139,7 +139,7 @@ const activeItem = computed(() =>
     ? 'home'
     : route.path.includes('orders')
       ? 'orders'
-      : route.path.startsWith('/products')
+      : route.path.startsWith('/all_products')
         ? 'products'
         : ''
 )
@@ -155,9 +155,9 @@ const activeOrderItem = computed(() =>
 )
 
 const activeProductItem = computed(() => {
-  if (route.path === '/products') return 'product-list'
-  if (route.path === '/products/stock') return 'stock-list'
-  if (route.path === '/products/category') return 'products-category'
+  if (route.path === '/all_products') return 'product-list'
+  if (route.path === '/all_products/stock') return 'stock-list'
+  if (route.path === '/all_products/category') return 'products-category'
   return ''
 })
 
