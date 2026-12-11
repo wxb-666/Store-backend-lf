@@ -1,0 +1,700 @@
+html[data-theme='sage'] {
+  color-scheme: light;
+  --theme-frame: #19372e;
+  --theme-page: #f4f3eb;
+  --theme-surface: #fffef9;
+  --theme-surface-alt: #f1f0e7;
+  --theme-text: #26362c;
+  --theme-muted: #667368;
+  --theme-border: #d9ded2;
+  --theme-accent: #547b5e;
+  --theme-accent-hover: #3f644a;
+  --theme-accent-soft: #e6eee4;
+  --theme-sidebar: #19372e;
+  --theme-sidebar-surface: #28483c;
+  --theme-sidebar-hover: #315345;
+  --theme-sidebar-active: #3b604b;
+  --theme-sidebar-text: #d7e3d9;
+  --theme-table-hover: #f6f8f1;
+}
+
+html[data-theme='indigo'] {
+  color-scheme: light;
+  --theme-frame: #111d35;
+  --theme-page: #eef2f9;
+  --theme-surface: #fcfdff;
+  --theme-surface-alt: #f1f4fa;
+  --theme-text: #1e2941;
+  --theme-muted: #65708a;
+  --theme-border: #d8deeb;
+  --theme-accent: #5268bd;
+  --theme-accent-hover: #4054a2;
+  --theme-accent-soft: #e7ebfa;
+  --theme-sidebar: #17243d;
+  --theme-sidebar-surface: #243455;
+  --theme-sidebar-hover: #2b3e63;
+  --theme-sidebar-active: #304a78;
+  --theme-sidebar-text: #d3dcf0;
+  --theme-table-hover: #f3f6fd;
+}
+
+html[data-theme='horizon'] {
+  color-scheme: light;
+  --theme-frame: #251b35;
+  --theme-page: #f7f5fa;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #f1eef6;
+  --theme-text: #282238;
+  --theme-muted: #716b7d;
+  --theme-border: #dfd9e9;
+  --theme-accent: #7657e8;
+  --theme-accent-hover: #6042ca;
+  --theme-accent-soft: #eee9ff;
+  --theme-sidebar: #251b35;
+  --theme-sidebar-surface: #382b4c;
+  --theme-sidebar-hover: #45365c;
+  --theme-sidebar-active: #4d3c68;
+  --theme-sidebar-text: #e4deef;
+  --theme-table-hover: #f7f4fc;
+}
+
+html[data-theme='momentum'] {
+  color-scheme: light;
+  --theme-frame: #493629;
+  --theme-page: #f2f5fc;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #eaf0fa;
+  --theme-text: #202b3c;
+  --theme-muted: #64748b;
+  --theme-border: #dce4f1;
+  --theme-accent: #315efb;
+  --theme-accent-hover: #2348cf;
+  --theme-accent-soft: #e9efff;
+  --theme-sidebar: #493629;
+  --theme-sidebar-surface: #5a4434;
+  --theme-sidebar-hover: #644c39;
+  --theme-sidebar-active: #70553f;
+  --theme-sidebar-text: #f0e7dc;
+  --theme-table-hover: #f5f8fe;
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) body,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) body {
+  color: var(--theme-text);
+  background: var(--theme-frame);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .app-shell,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .app-shell {
+  background: var(--theme-frame);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .app-shell__content,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .app-shell__content {
+  background: var(--theme-page);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar {
+  color: var(--theme-sidebar-text);
+  background: var(--theme-sidebar);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .store-name,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .store-name {
+  color: #fff;
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .search-trigger,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .search-trigger {
+  color: var(--theme-sidebar-text);
+  background: var(--theme-sidebar-surface);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item {
+  color: var(--theme-sidebar-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item:hover {
+  color: #fff;
+  background: var(--theme-sidebar-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item.is-active,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .nav-item.is-active {
+  color: #fff;
+  background: var(--theme-sidebar-active);
+  box-shadow: inset 0 1px rgb(255 255 255 / 20%);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__navigation .nav-group__title,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .account,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .account {
+  color: var(--theme-sidebar-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .sidebar__footer,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar .sidebar__footer {
+  border-color: rgb(255 255 255 / 18%);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto {
+  color: var(--theme-sidebar-text);
+  background: linear-gradient(145deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%));
+  border-color: rgb(255 255 255 / 13%);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto::after,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto::after {
+  background: linear-gradient(180deg, transparent, var(--theme-accent) 20% 80%, transparent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto span:last-child,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sidebar__motto span:last-child {
+  color: #fff;
+}
+
+html[data-theme='sage'] .sidebar__motto span:first-child {
+  color: #c4d9bd;
+}
+
+html[data-theme='sage'] .sidebar__motto::before {
+  top: 18px;
+  right: 15px;
+  width: 54px;
+  height: 82px;
+  border: 1px solid rgb(196 217 189 / 55%);
+  border-radius: 85% 0 85% 0;
+  box-shadow: none;
+  transform: rotate(38deg);
+}
+
+html[data-theme='sage'] .sidebar__motto::after {
+  background: linear-gradient(180deg, transparent, #9fbe92 20% 80%, transparent);
+}
+
+html[data-theme='indigo'] .sidebar__motto span:first-child {
+  color: #c5cff5;
+}
+
+html[data-theme='indigo'] .sidebar__motto::before {
+  top: 28px;
+  right: 12px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgb(197 207 245 / 48%);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 8px rgb(197 207 245 / 4%), inset 0 0 0 18px rgb(197 207 245 / 4%);
+  transform: rotate(45deg) scale(.76);
+}
+
+html[data-theme='indigo'] .sidebar__motto::after {
+  background: linear-gradient(180deg, transparent, #91a3e3 20% 80%, transparent);
+}
+
+html[data-theme='horizon'] .sidebar__motto span:first-child {
+  color: #d7c9ff;
+  font-weight: 700;
+}
+
+html[data-theme='horizon'] .sidebar__motto::before {
+  top: 24px;
+  right: 10px;
+  width: 100px;
+  height: 70px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 18% 72%, #c4df74 0 2px, transparent 3px),
+    radial-gradient(circle at 57% 40%, #d7c9ff 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 18%, #c4df74 0 2px, transparent 3px),
+    linear-gradient(155deg, transparent 49%, rgb(215 201 255 / 45%) 50% 51%, transparent 52%);
+  box-shadow: none;
+  transform: rotate(-8deg);
+}
+
+html[data-theme='horizon'] .sidebar__motto::after {
+  background: linear-gradient(180deg, transparent, #c4df74 20% 80%, transparent);
+}
+
+html[data-theme='momentum'] .sidebar__motto span:first-child {
+  color: #f2c94c;
+  font-weight: 700;
+}
+
+html[data-theme='momentum'] .sidebar__motto::before {
+  top: 18px;
+  right: -19px;
+  width: 96px;
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--theme-accent);
+  box-shadow: -14px 12px 0 -0.5px #f2c94c, -28px 24px 0 -1px rgb(242 201 76 / 75%);
+  transform: rotate(-36deg);
+}
+
+html[data-theme='momentum'] .sidebar__motto::after {
+  background: linear-gradient(180deg, transparent, #f2c94c 20% 80%, transparent);
+}
+
+html[data-theme='momentum'] .sidebar .nav-item.is-active {
+  box-shadow: inset 2px 0 #f2c94c, inset 0 1px rgb(255 255 255 / 20%);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-panel,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-panel {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-field input,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-field input {
+  color: var(--theme-text);
+  background: var(--theme-page);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-field input::placeholder,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .settings-field input::placeholder {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option.is-selected,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option.is-selected {
+  background: var(--theme-accent-soft);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option.is-selected,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .theme-option.is-selected {
+  border-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-view,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-view,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .order-detail-view,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .dashboard__content,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-content,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-content {
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-header,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-header,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .dashboard-header,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .dashboard-header {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-header h1,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-header h1,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .selling-status,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .selling-status {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-header .export-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-header .secondary-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .secondary-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .secondary-button {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-header .header-actions button:not(.secondary-button),
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .primary-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .primary-button {
+  color: #fff;
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-header .header-actions button:not(.secondary-button):hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .primary-button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .primary-button:hover {
+  background: var(--theme-accent-hover);
+  border-color: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-field,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control {
+  color: var(--theme-text);
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-field.country-field,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control.country-field,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control.country-field {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-field > input,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control input,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-field > span:not(.is-placeholder),
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-field > span:not(.is-placeholder) {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-field input::placeholder,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control input::placeholder,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-field > span.is-placeholder,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-field > span.is-placeholder {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-field:focus-within,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control:focus-within,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .filter-control:focus-within {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent) 18%, transparent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-menu,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-menu,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-option,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-option,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-option {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-option:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .select-option.is-selected,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-option:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-option.is-selected,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-option.is-selected {
+  background: var(--theme-accent-soft);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-field button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-control button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-control button {
+  color: #fff;
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-field button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-control button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .search-control button:hover {
+  background: var(--theme-accent-hover);
+  border-color: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-panel,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table-wrap,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table-wrap,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .assistant-input,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .onboarding-card,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .journey-card,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .improvement-card,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-window,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-window {
+  color: var(--theme-text);
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table th,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table th,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table th {
+  color: var(--theme-text);
+  background: var(--theme-surface-alt);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table td,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table td,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table tbody tr,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table tbody tr,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table tbody tr {
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table tbody tr:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table tbody tr:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table tbody tr:hover {
+  background: var(--theme-table-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .products-table .product-name-cell strong,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table .order-number,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card h2,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card h3,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card h3 {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs {
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs button {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs button.active,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .operation-list button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .operation-list button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .operation-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-detail-copy strong,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-detail-copy strong {
+  color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs button.active::after,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tabs button.active::after {
+  background: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tag,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-tag {
+  color: var(--theme-accent-hover);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .pagination,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table-wrap .pagination,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .orders-table-wrap .pagination {
+  color: var(--theme-muted);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-controls button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .page-size-trigger,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details-toggle,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details-toggle {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card h2,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card dd,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .status-summary,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .status-summary {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card dt,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .status-summary p,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-heading,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-heading {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card .status-chip:not(.is-paid),
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card .status-chip:not(.is-paid) {
+  color: var(--theme-accent-hover);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card .total-summary strong,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-card .total-summary strong {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .back-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .detail-header .back-button {
+  color: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel h1,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .onboarding-card h2,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid h2,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid li,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid li {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel input,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel input {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel input::placeholder,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .onboarding-card p,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid p,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid p {
+  color: var(--theme-muted);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel h1 span,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel h1 span {
+  text-decoration-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .onboarding-card button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid button {
+  color: var(--theme-accent-hover);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .onboarding-card button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .task-grid button:hover {
+  background: var(--theme-accent-soft);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .card-art,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .card-art {
+  background: var(--theme-surface-alt);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .card-art--domain,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .card-art--domain {
+  background:
+    linear-gradient(90deg, var(--theme-border) 0 2px, transparent 2px 100%),
+    linear-gradient(var(--theme-surface), var(--theme-surface-alt));
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .domain-label,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .domain-label {
+  color: var(--theme-accent-hover);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme='sage'] .journey-card__art {
+  background:
+    radial-gradient(circle at 15% 66%, #62947a 0 28px, transparent 29px),
+    radial-gradient(circle at 80% 28%, #86aa8b 0 35px, transparent 36px),
+    linear-gradient(130deg, #b7d0b8, #edf3e8);
+}
+
+html[data-theme='indigo'] .journey-card__art {
+  background:
+    radial-gradient(circle at 15% 66%, #657ed0 0 28px, transparent 29px),
+    radial-gradient(circle at 80% 28%, #91a3e3 0 35px, transparent 36px),
+    linear-gradient(130deg, #bac8ed, #eef2fc);
+}
+
+html[data-theme='momentum'] .journey-card__art {
+  background:
+    radial-gradient(circle at 15% 66%, #f2c94c 0 28px, transparent 29px),
+    radial-gradient(circle at 80% 28%, #7895ff 0 35px, transparent 36px),
+    linear-gradient(130deg, #e3ebff, #f4f7ff);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .journey-card__art::before,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .journey-card__art::before {
+  background: repeating-linear-gradient(48deg, var(--theme-surface) 0 18px, var(--theme-accent-soft) 19px 30px);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .shop-symbol,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .shop-symbol {
+  color: #fff;
+  background: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .briefcase-symbol,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .briefcase-symbol {
+  color: #fff;
+  background: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .map-line,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .map-line {
+  color: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-bar,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-bar {
+  background: var(--theme-sidebar);
+}
+
+html[data-theme='sage'] .preview-hero {
+  background: linear-gradient(165deg, #d1ddce 0%, #d1ddce 32%, #9ebfa4 33%, #eff4e9 100%);
+}
+
+html[data-theme='indigo'] .preview-hero {
+  background: linear-gradient(165deg, #cbd5eb 0%, #cbd5eb 32%, #9aaddd 33%, #f0f3fb 100%);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-copy,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-copy {
+  background: color-mix(in srgb, var(--theme-surface) 92%, transparent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-copy small,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-footer,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-footer {
+  color: var(--theme-text);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-copy button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .preview-copy button {
+  color: #fff;
+  background: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .private-chip,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .private-chip {
+  background: var(--theme-sidebar);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .publish-button,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .publish-button {
+  color: #fff;
+  background: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .publish-button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .publish-button:hover {
+  background: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel .assistant-input__actions button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .welcome-panel .assistant-input__actions button:hover {
+  color: var(--theme-accent-hover);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sort-arrows .active,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .operation-button:hover,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .operation-button:hover {
+  color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .sort-heading:focus-visible,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details-toggle:focus-visible,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .product-details-toggle:focus-visible {
+  outline-color: var(--theme-accent);
+}
+
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .error-message,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .error-cell,
+:is(html[data-theme='sage'], html[data-theme='indigo'], html[data-theme='horizon'], html[data-theme='momentum']) .error-cell {
+  color: #a4232e;
+}

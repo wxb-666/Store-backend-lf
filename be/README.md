@@ -72,6 +72,14 @@ be/
 │   ├── database-design.md            # 数据库设计
 │   └── api-design.py                 # API设计
 │
+├── data_docs/                        # 案件文档
+│   ├── 详单文件                     
+│   └── 虚拟sku文件             
+│
+├── scripts/                          # 导数脚本
+│   ├── extract_orders.py             # 订单表导数        
+│   └── 。。。          
+│
 ├── .env                               # 环境变量（不提交 Git）
 ├── .env.example                       # 环境变量示例
 ├── .gitignore

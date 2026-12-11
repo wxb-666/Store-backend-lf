@@ -55,11 +55,19 @@
           <td>
             <div class="tag-list">
               <span
-                v-for="item in product.tags"
+                v-for="item in product.tags.slice(0, 2)"
                 :key="item.tag_id"
                 class="product-tag"
               >
                 {{ item.tag_name }}
+              </span>
+              <span
+                v-if="product.tags.length > 2"
+                class="product-tag-overflow"
+                :title="product.tags.slice(2).map((item) => item.tag_name).join(', ')"
+                :aria-label="`And ${product.tags.length - 2} more categories`"
+              >
+                ⋯
               </span>
               <span v-if="product.tags.length === 0">—</span>
             </div>
@@ -454,6 +462,12 @@ function useFallbackImage(event: Event) {
   background: #e9f6fb;
   border: 1px solid #a9d9e9;
   border-radius: 4px;
+}
+
+.product-tag-overflow {
+  color: #2385a9;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .operation-list {

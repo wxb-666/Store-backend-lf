@@ -23,12 +23,12 @@ class Product(Base):
             name="uq_domain_product_sku"
         ),
 
-        # SKU 关联所属 SPU
-        ForeignKeyConstraint(
-            ["domain", "product_spu"],
-            ["products_spu.domain", "products_spu.product_spu"],
-            name="fk_product_sku_spu"
-        ),
+        # # SKU 关联所属 SPU（暂时移除，因为有了这个限制，sku那边导数导不进来）
+        # ForeignKeyConstraint(
+        #     ["domain", "product_spu"],
+        #     ["products_spu.domain", "products_spu.product_spu"],
+        #     name="fk_product_sku_spu"
+        # ),
     )
 
     # SKU ID：主键，自增

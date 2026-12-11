@@ -16,7 +16,13 @@
         <AppIcon class="select-chevron" name="chevron-down" :size="18" />
       </button>
 
-      <div v-if="tagOpen" class="select-menu" role="listbox" aria-label="Product categories">
+      <div
+        v-if="tagOpen"
+        class="select-menu"
+        :class="{ 'is-scrollable': tagOptions.length > 10 }"
+        role="listbox"
+        aria-label="Product categories"
+      >
         <button
           v-for="option in tagOptions"
           :key="option.value || 'all'"
@@ -224,6 +230,12 @@ function submitSearch() {
   border: 1px solid #e2e2e2;
   border-radius: 8px;
   box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.select-menu.is-scrollable {
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .select-option {
